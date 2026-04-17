@@ -1,0 +1,22 @@
+@media print {
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: black;
+  }
+
+  .print-view {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  button {
+    display: none; /* Hide buttons when printing */
+  }
+
+  h2, h3 {
+    border-bottom: 1px solid #000;
+    margin-top: 20px;
+  }
+}

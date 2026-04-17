@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { HandoverProvider } from "./context/HandoverContext";
+import ShiftForm from "./components/ShiftForm";
+import HandoverHistory from "./components/HandoverHistory";
+import Dashboard from "./components/Dashboard";
+import PrintView from "./components/PrintView";
+import EquipmentTimeline from "./components/EquipmentTimeline";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <HandoverProvider>
+      <div className="App">
+        <ShiftForm />
+        <hr />
+        <HandoverHistory />
+        <hr />
+        <Dashboard />
+        <hr />
+        <PrintView handover={null} /> {/* Later: pass selected handover */}
+        <hr />
+        <EquipmentTimeline />
+      </div>
+    </HandoverProvider>
   );
 }
 
